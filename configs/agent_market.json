@@ -1,0 +1,76 @@
+[
+  {
+    "name": "codeact",
+    "display_name": "🤖 CodeAct 通用智能体",
+    "description": "通用 CodeAct 推理-执行智能体，支持代码生成、工具调用、多步骤任务",
+    "agent_type": "host_codeact",
+    "agent_class": null,
+    "default_params": {},
+    "tags": [
+      "通用",
+      "代码",
+      "推理"
+    ],
+    "author": "OpenClaw",
+    "builtin": true
+  },
+  {
+    "name": "code-reviewer",
+    "display_name": "🔍 代码审查员",
+    "description": "对指定代码文件或 PR diff 进行安全、质量、性能多维度审查",
+    "agent_type": "host_codeact",
+    "agent_class": null,
+    "default_params": {},
+    "tags": [
+      "代码",
+      "审查",
+      "安全"
+    ],
+    "author": "OpenClaw",
+    "builtin": true
+  },
+  {
+    "name": "web-researcher",
+    "display_name": "🌐 网页调研员",
+    "description": "自动抓取网页、搜索信息并汇总成结构化报告",
+    "agent_type": "host_codeact",
+    "agent_class": null,
+    "default_params": {},
+    "tags": [
+      "网页",
+      "搜索",
+      "调研"
+    ],
+    "author": "OpenClaw",
+    "builtin": true
+  },
+  {
+    "name": "data-analyst",
+    "display_name": "📊 数据分析师",
+    "description": "读取 CSV/JSON 数据文件，执行统计分析并生成可视化图表",
+    "agent_type": "host_codeact",
+    "agent_class": null,
+    "default_params": {},
+    "tags": [
+      "数据",
+      "分析",
+      "可视化"
+    ],
+    "author": "OpenClaw",
+    "builtin": true
+  },
+  {
+    "name": "shell-executor",
+    "display_name": "⚡ Shell 执行器",
+    "description": "直接在安全容器内执行 Shell 命令，适合脚本自动化场景",
+    "agent_type": "shell",
+    "agent_class": null,
+    "default_params": {},
+    "tags": [
+      "Shell",
+      "自动化"
+    ],
+    "author": "OpenClaw",
+    "builtin": true
+  }
+]

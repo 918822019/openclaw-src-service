@@ -1,0 +1,57 @@
+transport: http_relay
+llm_strategy: cloud_first
+http_relay:
+  apk_http_port: 19876
+  command_timeout: 10
+  task_timeout: 600
+device:
+  device_type: android
+  adb_host: 127.0.0.1
+  adb_port: 5037
+  device_serial: ''
+  connect_timeout: 10
+vision:
+  cloud_model: Qwen3.5-397B-A17B
+  cloud_base_url: https://modelservice.jdcloud.com/v1
+  cloud_api_key: 'pk-e02f61ad-1c81-4149-98cc-8b4b22eb5f06'
+  local_model: minicpm-v:8b
+  local_base_url: http://127.0.0.1:11434
+  screenshot_scale: 0.5
+  screenshot_quality: 80
+  max_image_size: 1280
+  # 空间定位专用模型 (vision_find / vision_click)
+  click_cloud_model: 'Qwen3.5-397B-A17B'
+  click_cloud_base_url: 'https://modelservice.jdcloud.com/v1'
+  click_cloud_api_key: 'pk-e02f61ad-1c81-4149-98cc-8b4b22eb5f06'
+safety:
+  protected_apps:
+  - com.android.contacts
+  - com.android.mms
+  - com.android.phone
+  - com.android.settings
+  blocked_apps: []
+  min_action_interval: 0.25
+  max_steps_per_task: 50
+  confirm_payment: true
+  allow_install_uninstall: false
+max_iterations: 16
+action_timeout: 10.0
+think_before_act: true
+screenshot_cache_ttl: 1.0
+
+# ============================================================
+# 第三方平台支持（飞书、QQ等）
+# ============================================================
+third_party_platforms:
+  # 飞书平台配置
+  feishu:
+    enabled: false
+    # 飞书自建应用凭证
+    app_id: ""
+    app_secret: ""
+    # 手机端飞书用户ID（open_id）
+    target_user_id: ""
+    # 消息超时（秒）
+    timeout: 300
+    # 轮询间隔（秒）
+    poll_interval: 0.5

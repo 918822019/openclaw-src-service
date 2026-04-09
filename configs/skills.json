@@ -1,0 +1,25 @@
+{
+  "skills": [
+    {
+      "name": "taobao-login",
+      "display_name": "🔐 淘宝短信登录",
+      "description": "淘宝/天猫统一登录页的短信验证码自动登录流程",
+      "version": "1.0.0",
+      "author": "openclaw-w",
+      "source": "github",
+      "source_url": "",
+      "skill_type": "procedure",
+      "tags": [
+        "login",
+        "taobao",
+        "sms",
+        "procedure"
+      ],
+      "install_config": {
+        "procedure_path": "data/skills/procedures/taobao_login.yaml"
+      },
+      "installed_at": 1774486800,
+      "enabled": true
+    }
+  ]
+}

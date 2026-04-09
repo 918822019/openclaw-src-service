@@ -1,0 +1,12 @@
+# OpenClaw-W 主机端依赖
+docker>=7.0.0           # Docker SDK for Python
+cryptography>=43.0.0    # mTLS 证书生成
+pyyaml>=6.0             # 策略配置解析
+fastapi[standard]>=0.111.0  # REST API Server
+uvicorn>=0.30.0         # ASGI 服务器
+pydantic>=2.7.0         # FastAPI 请求/响应模型
+tiktoken>=0.12.0        # 精确 Token 计数
+httpx>=0.27.0           # MCP SSE transport HTTP 客户端
+websockets>=12.0        # QQ OneBot WebSocket 连接
+lark-oapi>=1.4.11       # 飞书官方 SDK（Socket Mode）
+numpy>=1.24.0           # 经验库/向量检索依赖

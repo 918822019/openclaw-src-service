@@ -1,0 +1,125 @@
+# 默认安全策略配置
+# 编排器启动时加载此文件
+
+network:
+  # 允许智能体调用的外部 API 域名白名单
+  allowed_domains:
+    - api.openai.com
+    - dashscope.aliyuncs.com
+    - api.anthropic.com
+
+  # SSRF 防护: 禁止访问内网 CIDR (硬编码在代码中, 此处仅作文档)
+  blocked_cidrs:
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+    - "127.0.0.0/8"
+
+rate_limit:
+  max_requests_per_minute: 60
+  refill_rate: 1.0
+
+container:
+  # 默认资源限制
+  cpu_quota_percent: 50
+  memory_limit: "512m"
+  max_pids: 128
+  read_only_rootfs: true
+
+  # 容器内用户
+  user: "65534:65534"  # nobody
+
+mount:
+  # 绝对禁止挂载的路径
+  blocked_paths:
+    - "~/.ssh"
+    - "~/.gnupg"
+    - "~/.config"
+    - "~/.aws"
+    - "~/.kube"
+    - "~/.docker"
+    - "/etc"
+    - "/var/run/docker.sock"
+    - "/proc"
+    - "/sys"
+    - "/dev"
+
+commands:
+  # 危险命令模式 (正则)
+  blocked_patterns:
+    - 'rm\s+(-rf?|--recursive)\s+/'
+    - 'mkfs\b'
+    - 'dd\s+.*of=/dev/'
+    - '(curl|wget)\b.*\|\s*(ba)?sh'
+    - 'chmod\s+777\s+/'
+
+  # 禁止通过脚本语言间接执行命令
+  blocked_script_bypass:
+    - 'python[23]?\s+-c'
+    - 'perl\s+-[eE]'
+    - 'ruby\s+-e'
+    - 'node\s+-e'
+    - '\|\s*python[23]?'
+    - '\|\s*perl'
+    - '\|\s*ruby'
+    - '\|\s*node'
+
+code:
+  # Python/脚本代码中的危险操作模式
+  blocked_patterns:
+    - 'os\.(remove|unlink|rmdir|removedirs)'
+    - 'shutil\.(rmtree|move)'
+    - 'subprocess\.(run|call|Popen|check_output|check_call|getoutput|getstatusoutput)'
+    - 'os\.(system|popen|exec[lv]p?e?)'
+    - '__import__\s*\('
+    - 'ctypes'
+    - 'os\.kill'
+    - 'os\.fork'
+    - 'socket\.socket.*connect'
+
+# ============================================================
+# Phase 18: Safe-by-Default 安全策略
+# ============================================================
+safe_defaults:
+  # 高危动作默认需确认
+  require_approval_for_high_risk: true
+
+  # 默认沙箱隔离 (未声明的操作在沙箱中运行)
+  sandbox_by_default: true
+
+  # 风险等级阈值 (>= 此级别需审批, 0=SAFE 1=LOW 2=MEDIUM 3=HIGH 4=CRITICAL)
+  approval_threshold: 3
+
+  # 自动放行规则 (正则)
+  auto_approve_patterns:
+    - '^(ls|cat|echo|pwd|whoami|date|head|tail|wc|grep|find)\b'
+    - '^git\s+(status|log|diff|branch|show)\b'
+
+  # 自动拒绝规则 (正则)
+  auto_deny_patterns:
+    - 'rm\s+-rf\s+/'
+    - 'mkfs\b'
+    - 'dd\s+.*of=/dev/'
+
+# ============================================================
+# Phase 18: 配额与预算控制
+# ============================================================
+quota:
+  # 全局默认配额 (可被用户/项目级覆盖)
+  default:
+    daily_token_limit: 0          # 0 = 无限制
+    monthly_token_limit: 0
+    daily_cost_limit_usd: 0
+    monthly_cost_limit_usd: 0
+    daily_task_limit: 0
+    monthly_task_limit: 0
+    max_concurrent_tasks: 5
+
+# ============================================================
+# Phase 18: 告警规则
+# ============================================================
+alerts:
+  consecutive_failure_threshold: 3
+  timeout_threshold_seconds: 180
+  cost_threshold_usd: 0.5
+  success_rate_target: 0.85

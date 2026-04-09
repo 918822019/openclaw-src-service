@@ -1,0 +1,62 @@
+# ============================================================
+# OpenClaw-W 云手机配置 (Phase 19: Docker + KVM + Redroid)
+# ============================================================
+
+# 是否启用云手机模式
+enabled: false
+
+# Docker 连接地址 (留空 = 本地 unix socket)
+docker_url: ""
+
+# Docker 网络名称 (自动创建)
+network_name: "openclaw-cloudphone"
+
+# ── 端口分配 ──────────────────────────────────────────────
+# 宿主机 ADB 端口范围 (每个实例分配一个)
+adb_port_start: 15555
+adb_port_end: 15600
+
+# ── 实例配额 ──────────────────────────────────────────────
+max_instances: 10
+max_instances_per_tenant: 2
+
+# ── 超时与调度 ────────────────────────────────────────────
+# 实例启动超时 (秒, Redroid 通常 40-90s)
+boot_timeout: 120.0
+
+# 健康检查间隔 (秒)
+health_check_interval: 30.0
+
+# 空闲实例回收超时 (秒, 0=不回收)
+idle_recycle_timeout: 600.0
+
+# ── ADB 连接 ─────────────────────────────────────────────
+adb_connect_timeout: 10.0
+adb_command_timeout: 30.0
+adb_pool_size: 2
+
+# ── Companion APK ─────────────────────────────────────────
+# 自动安装到新实例中的 APK 路径 (留空=不自动安装)
+companion_apk_path: "mobile/companion-apk/app/build/outputs/apk/debug/app-debug.apk"
+
+# ── 默认实例规格 ──────────────────────────────────────────
+default_profile:
+  name_prefix: "openclaw-redroid"
+  image: "redroid/redroid:14.0.0-latest"
+
+  # 屏幕参数
+  width: 1080
+  height: 1920
+  dpi: 480
+
+  # GPU 渲染: auto (软件渲染) / host (GPU 直通, 需 /dev/dri)
+  gpu_mode: "auto"
+
+  # 资源限制
+  resources:
+    cpu_cores: 2.0
+    memory_mb: 2048
+    storage_gb: 10
+
+  # 预装 APK 列表 (宿主机路径, 实例就绪后自动安装)
+  preinstall_apks: []

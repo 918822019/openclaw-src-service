@@ -1,0 +1,15 @@
+{
+  "llm_strategy": "cloud_only",
+  "cloud_preset": "modelscope",
+  "cloud_api_key": "pk-e02f61ad-1c81-4149-98cc-8b4b22eb5f06",
+  "cloud_model": "Qwen3.5-397B-A17B",
+  "cloud_base_url": "https://modelservice.jdcloud.com/v1",
+  "max_iterations": 200,
+  "timeout": 120,
+  "condenser_max_tokens": 102400,
+  "condenser_keep_recent": 10,
+  "memory_enabled": true,
+  "rag_enabled": false,
+  "security_disabled": false,
+  "pc_mobile_tool_injection": true
+}

@@ -1,0 +1,102 @@
+# LLM 混合推理引擎配置
+# 本地优先, 云端补充 — 兼顾隐私、性能、成本
+
+# ========== 路由策略 ==========
+# local_first  — 默认: 本地优先, 能力不足时自动升级到云端
+# cloud_first  — 云端优先, 不可用时降级到本地
+# local_only   — 仅使用本地模型
+# cloud_only   — 仅使用云端模型
+strategy: local_first
+
+# ========== 本地模型 (Ollama) ==========
+local:
+  # Ollama 服务地址
+  # 主机上: http://localhost:11434
+  # 容器内: http://host.docker.internal:11434
+  base_url: "http://localhost:11434"
+
+  # 推荐本地模型 (按资源需求从低到高):
+  #   qwen3:0.6b    — 极轻量, 8GB 内存即可, 适合简单任务
+  #   qwen3:1.7b    — 轻量, 推理能力更强
+  #   llama3.2:1b   — Meta 开源, 英文能力强
+  #   qwen3:4b      — 需要 16GB 内存, 综合能力好
+  model: "qwen3:0.6b"
+
+  # 推理超时 (秒)
+  timeout: 120
+
+# ========== 云端模型 ==========
+cloud:
+  # 预置服务 (选一个):
+  #   openai     — OpenAI API (GPT-4o-mini / GPT-4o)
+  #   dashscope  — 阿里云灵积 (Qwen-Plus / Qwen-Max)
+  #   anthropic  — Anthropic (Claude)
+  #   modelscope — 魔搭社区 (Qwen2.5-Coder-32B / Qwen-Max 等)
+  preset: "dashscope"
+
+  # 或自定义 (覆盖 preset):
+  # base_url: "https://your-api.com/v1"
+  # model: "your-model"
+
+  # API Key 从环境变量读取 (不要在此文件中填写):
+  #   OpenAI:     OPENAI_API_KEY
+  #   DashScope:  DASHSCOPE_API_KEY
+  #   Anthropic:  ANTHROPIC_API_KEY
+  #   ModelScope: MODELSCOPE_API_KEY
+  #   自定义:     LLM_CLOUD_API_KEY
+
+  timeout: 60
+
+# ========== Agent 配置 ==========
+agent:
+  # 最大推理迭代次数 (think-act-observe 循环上限)
+  # 环境变量 OPENCLAW_MAX_ITERATIONS 可覆盖此值
+  max_iterations: 50
+
+# ========== 能力路由规则 ==========
+# 定义什么能力等级的任务走本地 vs 云端
+# basic:    文本格式化、简单摘要 → 本地
+# standard: 代码生成、逻辑推理 → 本地 (qwen3 可胜任)
+# advanced: 复杂推理、长文分析、工具调用 → 云端
+routing:
+  # 本地模型声明的最高能力
+  local_max_capability: "standard"
+  # 超出本地能力时自动升级到云端
+  auto_upgrade: true
+  # 云端失败时是否降级到本地 (尽力而为)
+  auto_fallback: true
+
+# ========== 多模型池 (防限流/故障切换) ==========
+# 注册多个 (api_key + model) 组合, 被限流或出错时自动切换
+# 按 priority 从小到大依次尝试; 失败后冷却 cooldown_seconds 再重试
+#
+# 用法: 在 model_pool.endpoints 中添加多个端点
+# 每个端点需要: name, api_key, model
+# 可选: base_url, priority, timeout, preset
+
+model_pool:
+  enabled: false              # 设为 true 启用多模型池
+  cooldown_seconds: 60        # 单端点失败后冷却时间 (秒)
+  endpoints: []
+  # 示例:
+  # endpoints:
+  #   - name: "gpt4o-main"
+  #     api_key: "${OPENAI_API_KEY}"          # 支持环境变量引用
+  #     model: "gpt-4o"
+  #     base_url: "https://api.openai.com/v1"
+  #     priority: 0                            # 最高优先级
+  #     timeout: 60
+  #
+  #   - name: "qwen-plus-backup"
+  #     api_key: "${DASHSCOPE_API_KEY}"
+  #     model: "qwen-plus"
+  #     base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  #     priority: 1
+  #     timeout: 60
+  #
+  #   - name: "gpt4o-mini-fallback"
+  #     api_key: "${OPENAI_API_KEY_2}"
+  #     model: "gpt-4o-mini"
+  #     base_url: "https://api.openai.com/v1"
+  #     priority: 2
+  #     timeout: 60

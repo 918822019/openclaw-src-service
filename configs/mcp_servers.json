@@ -1,0 +1,112 @@
+{
+  "servers": [
+    {
+      "name": "fetch",
+      "display_name": "🌐 网页抓取",
+      "description": "抓取网页内容并转为 Markdown, 支持 HTTP/HTTPS",
+      "command": [
+        "uvx",
+        "mcp-server-fetch"
+      ],
+      "env": {},
+      "category": "web",
+      "author": "Anthropic",
+      "auto_start": false,
+      "transport": "stdio"
+    },
+    {
+      "name": "web-search",
+      "display_name": "🔍 联网搜索",
+      "description": "多引擎联网搜索, 适合通用信息检索与补充证据",
+      "command": [
+        "npx",
+        "-y",
+        "@clawhub/skill-web-search"
+      ],
+      "env": {
+        "SEARCH_API_KEY": "${SEARCH_API_KEY}"
+      },
+      "category": "search",
+      "author": "ClawHub",
+      "auto_start": false,
+      "transport": "stdio"
+    },
+    {
+      "name": "filesystem",
+      "display_name": "📁 文件系统",
+      "description": "读写本地文件和目录, 搜索文件内容",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/tmp"
+      ],
+      "env": {},
+      "category": "utility",
+      "author": "Anthropic",
+      "auto_start": false,
+      "transport": "stdio"
+    },
+    {
+      "name": "sqlite",
+      "display_name": "🗄️ SQLite",
+      "description": "SQLite 数据库查询和管理",
+      "command": [
+        "uvx",
+        "mcp-server-sqlite",
+        "--db-path",
+        "/tmp/test.db"
+      ],
+      "env": {},
+      "category": "database",
+      "author": "Anthropic",
+      "auto_start": false,
+      "transport": "stdio"
+    },
+    {
+      "name": "memory",
+      "display_name": "🧠 知识图谱记忆",
+      "description": "基于知识图谱的持久化记忆系统",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {},
+      "category": "utility",
+      "author": "Anthropic",
+      "auto_start": false,
+      "transport": "stdio"
+    },
+    {
+      "name": "sequential-thinking",
+      "display_name": "💭 顺序思维",
+      "description": "通过结构化的顺序思维过程增强推理能力",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {},
+      "category": "reasoning",
+      "author": "Anthropic",
+      "auto_start": false,
+      "transport": "stdio"
+    },
+    {
+      "name": "puppeteer",
+      "display_name": "🎭 Puppeteer 浏览器",
+      "description": "浏览器自动化: 截图、点击、填写表单、执行 JS",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ],
+      "env": {},
+      "category": "web",
+      "author": "Anthropic",
+      "auto_start": false,
+      "transport": "stdio"
+    }
+  ]
+}
